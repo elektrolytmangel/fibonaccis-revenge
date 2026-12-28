@@ -4,9 +4,9 @@ The single place to see where fibonaccis-revenge stands, what was decided, and
 what comes next. **Read this first when you pick up work. Update it whenever you
 make a plan or finish a piece of work** (see [CLAUDE.md](CLAUDE.md)).
 
-- **Last updated:** 2026-11-25 (retro styles)
+- **Last updated:** 2026-12-28 (Dependabot disabled)
 - **Version:** none yet (no tag, nothing deployed)
-- **State of `main`:** CI green (requirements + web), no open PRs, no open Dependabot PRs.
+- **State of `main`:** CI green (requirements + web), two leftover Dependabot branches on the remote (npm-minor group, jest-dom 8.0.0), not yet merged or closed.
 - **Repository:** <https://github.com/elektrolytmangel/fibonaccis-revenge>
 
 ## Where things stand
@@ -15,7 +15,7 @@ make a plan or finish a piece of work** (see [CLAUDE.md](CLAUDE.md)).
 
 | Area | State |
 | --- | --- |
-| Process | Modelled on kith: this plan as handover, requirements as code (`scripts/reqs.py`, traceability matrix), ADRs 0001-0013, issue/PR templates, CODEOWNERS, Dependabot, CI. The agent merges its own PRs when CI is green. |
+| Process | Modelled on kith: this plan as handover, requirements as code (`scripts/reqs.py`, traceability matrix), ADRs 0001-0013, issue/PR templates, CODEOWNERS, CI. The agent merges its own PRs when CI is green. |
 | Tooling | Vite + React + TypeScript 7, pnpm 12, Biome (lint + format), Vitest + Testing Library. 30 tests. CI: `requirements` and `web` (install, lint, typecheck, test, build). |
 | Local app | Landing (name, create/join room), room with: title + invite link, 10 cards (0, 1, 2, 3, 5, 8, 13, 21, 42, ?), Reveal and Reset, one **estimate row** (smallest Fibonacci number ≥ the average of the numeric votes; empty until reveal), scrollable participant list. Votes hidden until reveal; fits the screen. |
 | Look | Style setting Modern / 8-bit / Terminal, each light and dark ([ADR 0015](docs/adr/0015-retro-styles.md), REQ-UI-011). Modern: flat, Headspace-oriented, no micro-movements. Palette: Oxford navy (primary), Sky Surge (avatars only), plum (revealed chips, avatars), white, onyx. Light and dark theme (system/light/dark toggle). Own SVG favicon (white Fibonacci spiral, plum dot, navy). |
@@ -86,6 +86,7 @@ make a plan or finish a piece of work** (see [CLAUDE.md](CLAUDE.md)).
 | i18n de/en/pl/ru without a library | Small app; `Intl.PluralRules` | [ADR 0013](docs/adr/0013-own-minimal-i18n.md) |
 | Web app hosted on Azure Static Web Apps, deployed from `main` by GitHub Actions | User | `.github/workflows/deploy-azure.yml` |
 | Retro theme: a separate *Style* setting with **both** 8-bit and Terminal, each in light and dark, independent of system/light/dark | User (2026-11-25) | [ADR 0015](docs/adr/0015-retro-styles.md), REQ-UI-011 |
+| No automatic Dependabot version updates (`.github/dependabot.yml` removed); update dependencies by hand | User (2026-12-28) | `CHANGELOG.md` |
 | Favicon: white Fibonacci spiral with a plum dot on navy | Agent design, user asked for "very nice" | `public/favicon.svg` |
 
 | kith 0.2.0-beta.3 pinned; room = org, one JSON document, multi-use invites (24 h, 20 uses: agent choice, change `INVITE_*` in `kithRoom.ts`), UI-only hidden votes | Agent proposal while integrating (user asked to "try to implement kith with this release"); open questions above | [ADR 0014](docs/adr/0014-room-document-and-invites.md) |
@@ -96,7 +97,7 @@ make a plan or finish a piece of work** (see [CLAUDE.md](CLAUDE.md)).
 - **Playwright/Chromium are not installed on the dev machine.** For a two-client check install `playwright` + `npx playwright install firefox` in a scratch dir; Firefox has no clipboard read, so stub `navigator.clipboard.writeText` to capture the invite link. The relay binary has no flags (starts on :8080 at once).
 - **`typescript-eslint` does not support TypeScript 7**: hence Biome. Don't reintroduce ESLint until it does.
 - **Biome must not format Markdown** (reflows the generated TRACEABILITY tables); `biome.json` limits it to code. Prettier once split the labels of a YAML dropdown; check YAML after formatting.
-- **pnpm 12 rejects packages younger than 1 day** (`minimumReleaseAge`), also from the lockfile: `pnpm install --frozen-lockfile` failed in CI on a same-day Biome release. Pin the previous release and keep the policy. Dependabot PRs for brand-new releases may need a day.
+- **pnpm 12 rejects packages younger than 1 day** (`minimumReleaseAge`), also from the lockfile: `pnpm install --frozen-lockfile` failed in CI on a same-day Biome release. Pin the previous release and keep the policy.
 - **Requirement IDs must match `REQ-[A-Z]+-\d{3}`**: no digits in the area prefix (so `LANG`, not `I18N`).
 - **Vitest needs `globals: true`** for `it`/`test` without imports (also what `reqs.py` detects as test context). `<output>` has an implicit `status` role and collides with the hint line.
 - **`vite dev` served `index.html` instead of `kith_bg.wasm`** (symptom: HTML/JS in the wasm response, invites/rooms fail in dev): dependency pre-bundling moved `kith.js` away from its wasm. Fixed with `optimizeDeps.exclude` for the kith package in `vite.config.ts`; production build was never affected. After changing it, delete `node_modules/.vite`.
@@ -133,3 +134,4 @@ make a plan or finish a piece of work** (see [CLAUDE.md](CLAUDE.md)).
 - **2026-11-10**: Russian added as a language (REQ-LANG-001/002, ADR 0013 updated); texts need a native check.
 - **2026-11-25**: Dependabot merged: npm-minor group (biome 2.6.7, vite 8.3.8, vitest 5.1.0, plugin-react 6.3.0, user-event 14.6.10; #35) and jsdom 31.0.1 (#34, test env only, no canvas use).
 - **2026-11-25**: Retro styles: Style setting Modern / 8-bit / Terminal in light and dark (REQ-UI-011, ADR 0015); stored look applied at startup (fixes the theme not being applied on a reloaded room page); settings row wraps. Checked in Firefox at 390 px, en only; needs the user's visual check.
+- **2026-12-28**: Dependabot version updates disabled at the user's request (`.github/dependabot.yml` removed).
