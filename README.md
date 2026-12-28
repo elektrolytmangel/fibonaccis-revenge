@@ -18,7 +18,7 @@ docs/
   adr/               architecture decision records
   guides/            development guide
 scripts/             requirements checker
-.github/             CI, issue/PR templates, dependabot, CODEOWNERS
+.github/             CI, issue/PR templates, CODEOWNERS
 ```
 
 ## Quick start
